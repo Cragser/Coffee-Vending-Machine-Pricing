@@ -1,4 +1,4 @@
-## Sureify Coffee Pricing
+## Coffee Vending Machine Pricing
 
 A small TypeScript library that models a coffee vending machine’s pricing. It validates domain options (size, creamer, sweetener) with Zod value objects and exposes a simple service to compute a formatted USD price.
 

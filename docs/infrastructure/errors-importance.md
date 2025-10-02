@@ -43,7 +43,3 @@ This document exists only for this exercise. Its purpose is to justify the test 
   - Adding a new option without updating pricing would misprice orders; guard with combination tests.
 - Schema drift
   - Introducing a new domain option requires updating `CoffeeInputSchema` to include it; add tests asserting required fields.
-
-## Summary
-
-These tests document and enforce the domain’s runtime guarantees at construction time, the correctness of pricing data, and the expected USD output shape. They are included here solely to demonstrate and justify error handling for this exercise.

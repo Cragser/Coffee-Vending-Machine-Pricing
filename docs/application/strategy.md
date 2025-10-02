@@ -21,21 +21,36 @@
 
 ## Project Structure
 
+```
 src/
-index.ts
+- services/
+   - coffee-vending-machine.service.ts
+- utils/
+   └── formatter/
+      └── price-formatter.ts
+- domain/
+   └── options/
+      └── size.ts
+      └── creamer.ts
+      └── sweetener.ts
+   └── pricing/
+      └── prices.ts
 
 test/
-index.test.ts
+└── index.test.ts
+```
 
 ## TDD
 
-Create firts test
+Adventages of TDD:
 
-### Testing
+- Better Code Quality
+- Confidence in Changes
+
+### Initial Tests
 
 1. Create a test small, Creamer None, Sweetener None, Sweetener None, expected return $1
 2. Create a test large, Creamer Non-Dairy, Sweetener Sugar Alternative, expected return $3
-   // Revers
 
 ## Code
 

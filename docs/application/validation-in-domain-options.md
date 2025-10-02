@@ -25,8 +25,6 @@ This library enforces domain invariants at the value-object level under `src/dom
   - Duplicates logic and error semantics, violates SRP/DRY, and increases the chance of drift. Centralizing in value objects yields one source of truth and consistent errors.
 - UI/API-boundary-only validation
   - The domain can be constructed in tests, scripts, or other services. Invariants should be enforced closest to the data’s source of truth (the option classes) to remain correct across all entry points.
-- ORM/Database constraints
-  - Those protect persistence, not in-memory computations or transient states involved in pricing. Domain logic runs before persistence.
 - Decorator-based or framework-tied validators
   - Increase coupling to frameworks and runtime metadata. Zod provides framework-agnostic, tree-shakable schemas with strong type inference that keeps the domain portable.
 
@@ -35,11 +33,3 @@ This library enforces domain invariants at the value-object level under `src/dom
 - Fail fast: `new Size(value)` throws immediately on invalid input via `SizeSchema.parse`.
 - Consistency: `CoffeeInputSchema` is built from `SizeSchema`, `CreamerSchema`, and `SweetenerSchema`, avoiding duplicated rules.
 - Extensibility: Adding a new option (e.g., `Flavor`) means adding `domain/options/flavor.ts`, updating pricing if needed, and composing it in `CoffeeInputSchema`—no cross-cutting rewrites.
-
-## Where It Lives
-
-- Source: `src/domain/options/*.ts:1`
-- Distribution: `dist/domain/options/*.js:1`
-
-This placement ensures consumers of the built package get the same invariant guarantees at runtime, regardless of where or how options are instantiated.
-
